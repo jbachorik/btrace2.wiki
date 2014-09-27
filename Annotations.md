@@ -20,13 +20,15 @@
 
 ***
 
-An action method annotated by this annotation is called when the matching method(s) reaches specified the location. In OnMethod annotation, traced class name is specified by "clazz" property and traced method is specified by "method" property. "clazz" may be a fully qualified class name (like java.awt.Component or a regular expression specified within two forward slashes. Refer to the samples NewComponent.java and Classload.java. [MemAlerter.java](https://github.com/jbachorik/btrace2/blob/master/samples/src/main/resources/samples/MemAlerter.java)
+An action method annotated by this annotation is called when the matching method(s) reaches specified the location. In OnMethod annotation, traced class name is specified by "clazz" property and traced method is specified by "method" property. "clazz" may be a fully qualified class name (like java.awt.Component or a regular expression specified within two forward slashes. Refer to the samples [NewComponent.java](https://github.com/jbachorik/btrace2/blob/master/samples/src/main/resources/samples/NewComponent.java) and [Classload.java](https://github.com/jbachorik/btrace2/blob/master/samples/src/main/resources/samples/Classload.java).
 
 The regular expression can match zero or more classes in which case all matching classes are instrumented. For example /java\\.awt\\..+/ matches all classes in java.awt package. Also, method name can be a regular expression as well - matching zero or more methods. Refer to the sample [MultiClass.java](https://github.com/jbachorik/btrace2/blob/master/samples/src/main/resources/samples/MultiClass.java). 
 
 There is another way to abstractly specify traced class(es) and method(s). Traced classes and methods may be specified by annotation. For example, if the "clazz" attribute is specified as @javax.jws.WebService BTrace will instrument all classes that are annotated by the WebService annotation. Similarly, method level annotations may be used to specify methods abstractly. Refer to the sample [WebServiceTracker.java](https://github.com/jbachorik/btrace2/blob/master/samples/src/main/resources/samples/WebServiceTracker.java). 
 
-It is also possible to combine regular expressions with annotations - like **@/com\\.acme\\..+/** matches any class that is annotated by any annotation that matches the given regular expression. It is possible to match multiple classes by specifying super type. i.e., match all classes that are subtypes of a given super type. **+java.lang.Runnable** matches all classes implementing java.lang.Runnable interface. Refer to the sample [SubtypeTracer.java](https://github.com/jbachorik/btrace2/blob/master/samples/src/main/resources/samples/SubtypeTracer.java).
+It is also possible to combine regular expressions with annotations - like **@/com\\.acme\\..+/** matches any class that is annotated by any annotation that matches the given regular expression. 
+
+It is possible to match multiple classes by specifying super type. i.e., match all classes that are subtypes of a given super type. **+java.lang.Runnable** matches all classes implementing java.lang.Runnable interface. Refer to the sample [SubtypeTracer.java](https://github.com/jbachorik/btrace2/blob/master/samples/src/main/resources/samples/SubtypeTracer.java).
 
 ***
 
