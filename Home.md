@@ -13,8 +13,7 @@ All the output will go to *stdout*.
 While the script is active you can press **Ctrl-o** to bring up the BTrace console menu.
 
 *Fig.1 - AllMethods.java*
-```
-#!java
+```java
 
 package samples;
 
